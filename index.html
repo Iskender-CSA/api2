@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="logo.png" type="image/x-icon">
+</head>
+<body>
+
+  <!-- Кнопка меню (всегда на месте, как в макете: left 49px, top 45px) -->
+  <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="Открыть или закрыть меню" aria-expanded="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+
+  <!-- Кнопка темы (луна / солнце) -->
+  <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Переключить тёмную тему">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+
+  <!-- Сайдбар -->
+  <aside class="sidebar" id="sidebar" aria-label="Боковое меню">
+    <div class="profile">
+      <div class="avatar" id="avatar" aria-hidden="true">И</div>
+      <p class="profile-name" id="profileName">Iskander</p>
+      <p class="profile-email" id="profileEmail">name@example.com</p>
+    </div>
+
+    <hr class="divider">
+
+    <nav class="menu">
+      <button class="menu-item is-active" type="button" id="menuTasks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5h8M13 12h8M13 19h8M3 17l2 2 4-4M3 7l2 2 4-4"/></svg>
+        <span>Мои задачи</span>
+      </button>
+      <button class="menu-item" type="button" id="menuSettings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.2 2h-.4a2 2 0 0 0-2 2v.2a2 2 0 0 1-1 1.7l-.4.3a2 2 0 0 1-2 0l-.2-.1a2 2 0 0 0-2.7.7l-.2.4a2 2 0 0 0 .7 2.7l.2.1a2 2 0 0 1 1 1.7v.5a2 2 0 0 1-1 1.8l-.2.1a2 2 0 0 0-.7 2.7l.2.4a2 2 0 0 0 2.7.7l.2-.1a2 2 0 0 1 2 0l.4.3a2 2 0 0 1 1 1.7v.2a2 2 0 0 0 2 2h.4a2 2 0 0 0 2-2v-.2a2 2 0 0 1 1-1.7l.4-.3a2 2 0 0 1 2 0l.2.1a2 2 0 0 0 2.7-.7l.2-.4a2 2 0 0 0-.7-2.7l-.2-.1a2 2 0 0 1-1-1.8v-.5a2 2 0 0 1 1-1.7l.2-.1a2 2 0 0 0 .7-2.7l-.2-.4a2 2 0 0 0-2.7-.7l-.2.1a2 2 0 0 1-2 0l-.4-.3a2 2 0 0 1-1-1.7V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>Настройки</span>
+      </button>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Основная область -->
+  <main class="main" id="main">
+    <h1 class="title">To-Do List</h1>
+
+    <form class="add-form" id="addForm" autocomplete="off">
+      <label class="visually-hidden" for="taskInput">Новая задача</label>
+      <input class="input" id="taskInput" type="text" maxlength="120" placeholder="Добавить новую задачу...">
+      <button class="btn-add" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        <span>Add</span>
+      </button>
+    </form>
+
+    <div class="meta">
+      <div class="filters" role="group" aria-label="Фильтр задач">
+        <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" class="filter" data-filter="active" aria-pressed="false">Активные</button>
+        <button type="button" class="filter" data-filter="done" aria-pressed="false">Готово</button>
+      </div>
+      <p class="left" id="tasksLeft" aria-live="polite">0 задач осталось</p>
+    </div>
+
+    <ul class="task-list" id="taskList"></ul>
+    <p class="empty" id="empty" hidden>Задач пока нет. Добавьте первую!</p>
+
+    <footer class="footer">
+      <button class="link-btn" id="clearDone" type="button">Очистить выполненные</button>
+    </footer>
+  </main>
+
+  <!-- Диалог настроек -->
+  <dialog class="dialog" id="settingsDialog" aria-labelledby="settingsTitle">
+    <form method="dialog" id="settingsForm">
+      <h2 id="settingsTitle">Настройки</h2>
+      <label class="field">
+        <span>Имя</span>
+        <input type="text" id="nameInput" maxlength="30">
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input type="email" id="emailInput" maxlength="60">
+      </label>
+      <div class="dialog-actions">
+        <button type="button" class="btn-ghost" id="clearAll">Удалить все задачи</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn-ghost" id="settingsCancel">Отмена</button>
+        <button type="submit" class="btn-primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
